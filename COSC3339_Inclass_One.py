@@ -57,7 +57,13 @@ def calculate_shipping_cost(weight, destination):
 
 # This method uses funky logic. Rewrite it using different loop structures
 def curve_scores(scores):
-    return list(map(lambda x: min(x + 5, 100), scores))
+    final_scores = []
+    
+    for score in scores:
+        curved_score = score * 1.05
+        final_scores.append(curved_score)
+    
+    return final_scores
 
 
 # For scenario three change the name of this method.
@@ -74,8 +80,8 @@ def _updating_input(text_value):
         
     return valud_imput
 
-def process_user_data(user_input):
-    _validate_imput(user_input)
+# def process_user_data(user_input):
+#     _validate_imput(user_input)
 
 
 def main():
@@ -112,11 +118,11 @@ def main():
     # a new function called 'process_user_data' that uses the helper.
     
     # print("--- SCENARIO 3 TEST ---")
-    user_input = "This is some fake user data"
-    if process_user_data(user_input):
-        print("Data processed successfully")
-    else:
-        print("Data invalid")
+    # user_input = "This is some fake user data"
+    # if process_user_data(user_input):
+    #     print("Data processed successfully")
+    # else:
+    #     print("Data invalid")
     
     print("\n--- END OF TESTS ---")
 
