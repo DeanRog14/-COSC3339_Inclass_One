@@ -74,6 +74,9 @@ def _validate_imput(text_value):
         
     return valud_imput
 
+def process_user_data(user_input):
+    _validate_imput(user_input)
+
 
 def main():
     print("--- STARTING TESTS ---")
@@ -109,11 +112,11 @@ def main():
     # a new function called 'process_user_data' that uses the helper.
     
     # print("--- SCENARIO 3 TEST ---")
-    # user_input = "This is some fake user data"
-    # if process_user_data(user_input):
-    #     print("Data processed successfully")
-    # else:
-    #     print("Data invalid")
+    user_input = "This is some fake user data"
+    if process_user_data(user_input):
+        print("Data processed successfully")
+    else:
+        print("Data invalid")
     
     print("\n--- END OF TESTS ---")
 
