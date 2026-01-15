@@ -11,6 +11,7 @@ branches to simulate merge conflicts.
 """
 
 import math
+import random
 
 # This method contains a bug. In your commit note, state the bug and how you fixed it
 def calculate_hypotenuse(side_a, side_b):
@@ -57,7 +58,18 @@ def calculate_shipping_cost(weight, destination):
 
 # This method uses funky logic. Rewrite it using different loop structures
 def curve_scores(scores):
-    return list(map(lambda x: min(x + 5, 100), scores))
+    final_scores = []
+
+    while (len(scores) > 0):
+        i = 0 
+        curve = random.randint(1, 10)
+        updated_score = scores[i] + curve
+        final_scores.append(updated_score)
+        scores.remove(scores[i])
+        i += 1
+
+    return final_scores
+
 
 
 # For scenario three change the name of this method.
@@ -74,8 +86,8 @@ def _updating_input(text_value):
         
     return valud_imput
 
-def process_user_data(user_input):
-    _validate_imput(user_input)
+# def process_user_data(user_input):
+#     _validate_imput(user_input)
 
 
 def main():
@@ -112,11 +124,11 @@ def main():
     # a new function called 'process_user_data' that uses the helper.
     
     # print("--- SCENARIO 3 TEST ---")
-    user_input = "This is some fake user data"
-    if process_user_data(user_input):
-        print("Data processed successfully")
-    else:
-        print("Data invalid")
+    # user_input = "This is some fake user data"
+    # if process_user_data(user_input):
+    #     print("Data processed successfully")
+    # else:
+    #     print("Data invalid")
     
     print("\n--- END OF TESTS ---")
 
