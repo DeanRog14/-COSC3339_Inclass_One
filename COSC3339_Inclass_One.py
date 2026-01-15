@@ -11,6 +11,7 @@ branches to simulate merge conflicts.
 """
 
 import math
+import random
 
 # This method contains a bug. In your commit note, state the bug and how you fixed it
 def calculate_hypotenuse(side_a, side_b):
@@ -58,12 +59,17 @@ def calculate_shipping_cost(weight, destination):
 # This method uses funky logic. Rewrite it using different loop structures
 def curve_scores(scores):
     final_scores = []
-    
-    for score in scores:
-        curved_score = score * 1.05
-        final_scores.append(curved_score)
-    
+
+    while (len(scores) > 0):
+        i = 0 
+        curve = random.randint(1, 10)
+        updated_score = scores[i] + curve
+        final_scores.append(updated_score)
+        scores.remove(scores[i])
+        i += 1
+
     return final_scores
+
 
 
 # For scenario three change the name of this method.
